@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoom — Update Required</title>
+<link rel="icon" type="image/png" href="zoom.PNG">
+<style>
+:root{
+  --navy:#0a0e2c;
+  --blue:#0a4bd6;
+  --blue-2:#1657e0;
+  --ink:#172033;
+  --muted:#667085;
+  --line:#e5e9f2;
+  --soft:#f6f8fc;
+  --warning-bg:#fff8e8;
+  --warning-line:#f2dfaa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+.topbar{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 40px;
+  background:#f6f8fc;
+  border-bottom:1px solid #dfe4ef;
+}
+.logo img{height:34px;display:block}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-link{
+  color:var(--ink);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 20px;
+  border-radius:999px;
+  background:var(--blue);
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 5px 14px rgba(10,75,214,.18);
+}
+.strip-dark{height:62px;background:var(--navy)}
+.strip-blue{height:6px;background:linear-gradient(90deg,var(--blue),#3977ef)}
+
+.page{
+  min-height:calc(100vh - 144px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:70px 24px 90px;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(10,75,214,.06),transparent 28%),
+    linear-gradient(180deg,#fff 0%,#f8faff 100%);
+}
+.update-card{
+  width:min(720px,100%);
+  text-align:center;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:52px 58px 48px;
+  box-shadow:0 20px 55px rgba(10,14,44,.10);
+}
+.update-icon{
+  width:72px;
+  height:72px;
+  margin:0 auto 24px;
+  display:grid;
+  place-items:center;
+  border-radius:20px;
+  background:#eef4ff;
+  color:var(--blue);
+  font-size:32px;
+}
+.eyebrow{
+  display:inline-block;
+  margin-bottom:12px;
+  color:var(--blue);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+h1{
+  color:var(--navy);
+  font-size:clamp(32px,5vw,46px);
+  line-height:1.1;
+  letter-spacing:-.035em;
+  margin-bottom:16px;
+}
+.lead{
+  max-width:570px;
+  margin:0 auto;
+  color:#4d586d;
+  font-size:17px;
+  line-height:1.7;
+}
+.version-box{
+  margin:30px auto 26px;
+  padding:15px 18px;
+  border:1px solid var(--warning-line);
+  border-radius:14px;
+  background:var(--warning-bg);
+  color:#4a3d1e;
+  font-size:14px;
+  line-height:1.5;
+}
+.version-box strong{color:#2f2714}
+.update-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:210px;
+  padding:15px 28px;
+  border-radius:999px;
+  background:var(--blue);
+  color:#fff;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:800;
+  box-shadow:0 10px 24px rgba(10,75,214,.22);
+  transition:transform .2s,box-shadow .2s;
+}
+.update-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(10,75,214,.28);
+}
+.back{
+  display:block;
+  margin-top:20px;
+  color:var(--muted);
+  font-size:13px;
+  text-decoration:none;
+}
+.back:hover{color:var(--blue)}
+.footer{
+  padding:22px 24px;
+  text-align:center;
+  border-top:1px solid var(--line);
+  background:#f4f6fa;
+  color:#7a8495;
+  font-size:11px;
+}
+@media(max-width:600px){
+  .topbar{padding:14px 20px}
+  .nav-link{display:none}
+  .strip-dark{height:46px}
+  .page{padding:42px 18px 60px}
+  .update-card{padding:38px 22px 34px;border-radius:20px}
+  .update-icon{width:64px;height:64px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <img src="zoom.PNG" alt="Zoom logo">
+  </div>
+  <div class="nav-right">
+    <a class="nav-link" href="#">Support</a>
+    <a class="btn" href="AmberCallWorkplace-64bit.exe" download="AmberCallWorkplace-64bit.exe">Download</a>
+  </div>
+</header>
+
+<div class="strip-dark"></div>
+<div class="strip-blue"></div>
+
+<main class="page">
+  <section class="update-card" aria-labelledby="update-title">
+    <div class="update-icon" aria-hidden="true">↻</div>
+    <span class="eyebrow">Zoom Workplace</span>
+    <h1 id="update-title">Your version is outdated</h1>
+
+    <p class="lead">
+      You’re using an older version of Zoom Workplace.
+      Please update to the latest version to continue using Zoom
+      with the latest improvements and supported features.
+    </p>
+
+    <div class="version-box">
+      <strong>Your current version needs an update.</strong><br>
+      Click the button below to download the latest Zoom Workplace for Windows.
+    </div>
+
+    <!-- Replace the href below with your actual update/download URL if needed. -->
+    <a class="update-btn"
+       href="index.html">
+      Update Zoom
+    </a>
+
+    <a class="back" href="#">Learn more about Zoom Workplace</a>
+  </section>
+</main>
+
+<footer class="footer">
+  Copyright ©2026 Zoom Communications, Inc. All rights reserved.
+</footer>
+
+</body>
+</html>

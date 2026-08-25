@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zoom Workplace for Windows</title>
+<link rel="icon" type="image/png" href="zoom.PNG">
+<style>
+
+:root {
+  --navy:#0a0e2c; --blue:#0a4bd6; --blue-2:#1657e0;
+  --blue-soft:#eef4ff; --ink:#172033; --muted:#667085;
+  --line:#e5e9f2; --surface:#fff; --surface-soft:#f6f8fc;
+  --warning-bg:#fff8e8; --warning-line:#f2dfaa;
+  --shadow-sm:0 4px 16px rgba(10,14,44,.07);
+  --shadow-md:0 16px 40px rgba(10,14,44,.10);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit} button,select{font:inherit}
+
+/* Navigation */
+.topbar{display:flex;align-items:center;justify-content:space-between;min-height:76px;padding:16px 40px;background:rgba(246,248,252,.96);border-bottom:1px solid #dfe4ef;position:relative;z-index:10}
+.nav-left{display:flex;align-items:center;gap:42px}.logo img{height:34px;display:block}
+.nav-links{display:flex;gap:30px;list-style:none}.nav-links li a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;transition:color .2s}
+.nav-links li a:hover{color:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-outline,.btn-filled{padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.btn-outline{border:1px solid #b9c7e6;color:var(--blue);background:#fff}.btn-filled{background:var(--blue);color:#fff;border:1px solid var(--blue);box-shadow:0 5px 14px rgba(10,75,214,.18)}
+.btn-outline:hover,.btn-filled:hover,.dl-primary:hover,.dl-secondary:hover,.option-btn:hover{transform:translateY(-1px)}
+.strip-dark{height:62px;background:var(--navy)}.strip-blue{height:6px;background:linear-gradient(90deg,var(--blue),#3977ef)}
+
+/* Hero */
+.main{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:center;gap:64px;padding:72px 40px 84px;max-width:1400px;margin:0 auto}
+.hero-image{width:100%;min-height:470px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-md)}
+.hero-image img{width:100%;height:100%;min-height:470px;object-fit:cover;display:block}
+.content{max-width:650px}.content h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.035em;font-weight:700;margin-bottom:12px;color:var(--navy)}
+.version{color:var(--blue);font-size:15px;font-weight:700;margin-bottom:18px;display:block}
+.description{font-size:18px;line-height:1.65;color:#4d586d;margin-bottom:26px}
+.notice{display:flex;align-items:flex-start;gap:12px;background:var(--warning-bg);border:1px solid var(--warning-line);border-radius:14px;padding:17px 46px 17px 18px;margin-bottom:26px;position:relative;box-shadow:0 5px 18px rgba(120,92,18,.05)}
+.notice .warn-icon{font-size:18px;line-height:1.5}.notice p{font-size:14px;line-height:1.55;color:#4a3d1e}.notice a{color:var(--blue);text-decoration:none;font-weight:700}
+.notice .close{position:absolute;right:14px;top:12px;color:#8b8170;cursor:pointer;font-size:15px;background:none;border:0}
+.downloads{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.dl-primary,.dl-secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:700;transition:.2s}
+.dl-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(10,75,214,.18)}.dl-secondary{background:var(--blue-soft);color:#17376e;border:1px solid #d8e4fb}
+.sysreq{color:var(--blue);text-decoration:none;font-weight:700;font-size:14px}.sysreq:hover,.notice a:hover{text-decoration:underline}
+
+/* Mobile */
+.mobile-section{background:linear-gradient(135deg,var(--navy),#151d4a);color:#fff;overflow:hidden}
+.mobile-inner{max-width:1400px;margin:0 auto;padding:82px 40px;display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:70px}
+.mobile-text{max-width:650px}.mobile-text h2,.options-section>h2{font-size:clamp(30px,3.5vw,42px);line-height:1.15;letter-spacing:-.025em;margin-bottom:14px}
+.mobile-text p{color:#cbd4ea;font-size:17px;line-height:1.65}
+.store-badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.store-badge{display:inline-flex;align-items:center;gap:9px;min-width:160px;padding:9px 14px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:10px;line-height:1.15;transition:.2s}
+.store-badge strong{font-size:16px}.store-badge:hover{background:rgba(255,255,255,.15);transform:translateY(-1px)}
+.qr-row{display:flex;align-items:center;gap:16px;margin-top:24px}.qr-code{width:92px;height:92px;border-radius:10px;padding:5px;background:#fff}.qr-row p{font-size:14px}.qr-row a{color:#fff;font-weight:700;text-decoration:none}
+.mobile-image{border-radius:22px;overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,.25)}.mobile-image img{width:100%;height:400px;object-fit:cover;display:block}
+
+/* Cards */
+.options-section{max-width:1400px;margin:0 auto;padding:82px 40px 90px}.options-section>h2{color:var(--navy);text-align:center;margin-bottom:38px}
+.options-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.option-card{display:flex;flex-direction:column;min-height:250px;padding:26px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);transition:.25s}
+.option-card:hover{transform:translateY(-4px);border-color:#cbd8f3;box-shadow:var(--shadow-md)}
+.option-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}.option-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:12px;background:var(--blue-soft);font-size:20px}
+.option-card h3{color:var(--navy);font-size:17px;line-height:1.3}.option-card p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px}
+.option-btn,.option-badge{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;text-decoration:none;border-radius:999px;padding:10px 17px;font-size:13px;font-weight:700;transition:.2s}
+.option-btn{color:#fff;background:var(--blue)}.option-badge{color:var(--blue);background:var(--blue-soft);border:1px solid #d9e4fa}
+.option-version{color:#8a94a6;font-size:12px;margin-top:10px}.browser-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.browser-badge{color:var(--blue);background:var(--blue-soft);border:1px solid #d9e4fa;border-radius:999px;padding:8px 11px;font-size:11px;font-weight:700;text-decoration:none}
+.admin-link{text-align:center;color:var(--muted);font-size:14px;margin-top:32px}.admin-link a{color:var(--blue);font-weight:700;text-decoration:none}
+
+/* Footer */
+.site-footer{background:#f4f6fa;border-top:1px solid var(--line);color:#526075}
+.footer-grid{max-width:1400px;margin:0 auto;padding:58px 40px 46px;display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;gap:38px}
+.footer-col{display:flex;flex-direction:column;gap:10px}.footer-col h4{color:var(--navy);font-size:14px;margin-bottom:5px}
+.footer-col a{color:#667085;font-size:13px;text-decoration:none;transition:color .2s}.footer-col a:hover{color:var(--blue)}
+.footer-select{width:100%;max-width:190px;padding:10px 12px;border:1px solid #d6dce7;border-radius:9px;background:#fff;color:var(--ink);outline:0}
+.currency-label{margin-top:13px}.social-icons{display:flex;gap:8px;margin-top:14px}.social-icons span{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#e7ebf3;color:var(--navy);font-size:12px;font-weight:700}
+.footer-bottom{border-top:1px solid #dfe4ec;padding:20px 40px;text-align:center}.footer-bottom p{max-width:1200px;margin:0 auto;color:#7a8495;font-size:11px;line-height:1.6}
+
+/* Responsive */
+@media(max-width:1000px){
+  .main{grid-template-columns:1fr;gap:40px}.content{max-width:none}.mobile-inner{grid-template-columns:1fr;gap:40px}.options-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:700px){
+  .topbar{padding:14px 20px}.nav-links,.btn-outline{display:none}.nav-left{gap:0}.main{padding:46px 20px 60px}.hero-image,.hero-image img{min-height:300px}.strip-dark{height:46px}
+  .mobile-inner{padding:58px 20px}.mobile-image img{height:300px}.options-section{padding:58px 20px 65px}.options-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr);padding:45px 20px 35px;gap:30px 20px}.footer-bottom{padding:18px 20px}
+}
+@media(max-width:430px){
+  .nav-right .btn-filled{padding:9px 15px;font-size:13px}.content h1{font-size:34px}.downloads{flex-direction:column;align-items:stretch}.dl-primary,.dl-secondary{width:100%}
+  .store-badges{flex-direction:column}.store-badge{width:100%}.qr-row{align-items:flex-start}.footer-grid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="nav-left">
+      <div class="logo">
+        <img src="zoom.PNG" alt="Zoom logo">
+      </div>
+      <ul class="nav-links">
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Plans &amp; Pricing</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <button class="btn-outline">Contact Sales</button>
+      <button class="btn-filled">Sign Up Free</button>
+    </div>
+  </div>
+
+  <div class="strip-dark"></div>
+  <div class="strip-blue"></div>
+
+  <div class="main">
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=800&q=80" alt="Person wearing a headset working on a laptop in an office">
+    </div>
+    <div class="content">
+      <h1>Zoom Workplace for Windows</h1>
+      <span class="version">Version 5.17.15 (42285)</span>
+      <p class="description">Zoom Workplace combines meetings, chat, and collaboration tools with AI built in — so you can focus on what matters most.</p>
+
+      <div class="notice">
+        <span class="warn-icon">⚠️</span>
+        <p>Zoom ended support for 32-bit Windows effective December 2025. The 32-bit version of Zoom Workplace for Windows will no longer receive updates or security patches. <a href="#">Learn More</a></p>
+        <button class="close">✕</button>
+      </div>
+
+      <div class="downloads">
+        <a href="./ZoomInstallerFull.exe" download="ZoomInstallerFull.exe" class="dl-primary">Download (64-bit)</a>
+        <a href="./ZoomInstallerFull.exe" download="ZoomInstallerFull.exe" class="dl-secondary">Download (32-bit)</a>
+      </div>
+
+      <a href="#" class="sysreq">System Requirements</a>
+    </div>
+  </div>
+
+  <!-- ===================== MOBILE SECTION ===================== -->
+  <section class="mobile-section">
+    <div class="mobile-inner">
+      <div class="mobile-text">
+        <h2>Zoom Workplace for mobile</h2>
+        <p>Stay connected on your mobile device and never miss a beat, wherever you are.</p>
+
+        <div class="store-badges">
+          <a href="#" class="store-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18.7 12.5c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.3 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.5-1-2.5-3.5zM16.5 5.8c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>
+            <span>Download on the<br><strong>App Store</strong></span>
+          </a>
+          <a href="#" class="store-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M3.6 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l.1.1L13 12.4v-.2L3.7 2.5l-.1.1z"/><path d="M16.1 15.5l-3.1-3.1v-.2l3.1-3.1 3.6 2c.9.5.9 1.3 0 1.8l-3.6 2.6z" opacity=".7"/></svg>
+            <span>GET IT ON<br><strong>Google Play</strong></span>
+          </a>
+        </div>
+
+        <div class="qr-row">
+          <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https://ambercall.us/go" alt="QR code to download Zoom mobile app">
+          <p>Scan the QR code or go to <a href="#">ambercall.us/go</a></p>
+        </div>
+      </div>
+      <div class="mobile-image">
+        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=700&q=80" alt="Hand holding a phone during a video call">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OTHER DOWNLOAD OPTIONS ===================== -->
+  <section class="options-section">
+    <h2>Other download options</h2>
+    <div class="options-grid">
+
+      <div class="option-card">
+        <div class="option-head">
+          <span class="option-icon">🔌</span>
+          <h3>Zoom Plugin for Microsoft Outlook</h3>
+        </div>
+        <p>Start or schedule meetings with a single click on your Microsoft Outlook sidebar.</p>
+        <a href="AmberCallOutlookPlugin.exe" download class="option-btn">Download</a>
+        <span class="option-version">Version 7.1.0.1261</span>
+      </div>
+
+      <div class="option-card">
+        <div class="option-head">
+          <span class="option-icon">📧</span>
+          <h3>Zoom add-in for Microsoft Outlook</h3>
+        </div>
+        <p>Schedule, join, and manage Zoom meetings from your Outlook, on desktop or mobile.</p>
+        <a href="#" class="option-badge">Get it from Microsoft AppSource</a>
+      </div>
+
+      <div class="option-card">
+        <div class="option-head">
+          <span class="option-icon">🌐</span>
+          <h3>Zoom Extension for Browsers</h3>
+        </div>
+        <p>Start or schedule meetings with a single click from your browser or Google Calendar.</p>
+        <div class="browser-badges">
+          <a href="#" class="browser-badge">Chrome Web Store</a>
+          <a href="#" class="browser-badge">Microsoft Edge Add-ons</a>
+          <a href="#" class="browser-badge">Firefox Add-ons</a>
+        </div>
+      </div>
+
+      <div class="option-card">
+        <div class="option-head">
+          <span class="option-icon">🖥️</span>
+          <h3>Zoom Rooms Client and Controller</h3>
+        </div>
+        <p>Bundle the Rooms Client with the Controller for a complete meeting room setup.</p>
+        <a href="AmberCallRoomsClient.exe" download class="option-btn">Download</a>
+      </div>
+
+      <div class="option-card">
+        <div class="option-head">
+          <span class="option-icon">🎛️</span>
+          <h3>Zoom Rooms Controller</h3>
+        </div>
+        <p>Install the Rooms Controller to manage meetings from a dedicated in-room tablet.</p>
+        <a href="AmberCallRoomsController.exe" download class="option-btn">Download</a>
+      </div>
+
+    </div>
+    <p class="admin-link">Visit our <a href="#">Admin download page</a>.</p>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#">Zoom Blog</a>
+        <a href="#">Customers</a>
+        <a href="#">Our Team</a>
+        <a href="#">Zoom Cares</a>
+      </div>
+      <div class="footer-col">
+        <h4>Download</h4>
+        <a href="#">Zoom Workplace App</a>
+        <a href="#">Zoom Rooms Client</a>
+        <a href="#">Browser Extension</a>
+        <a href="#">Zoom Plugin for HCL Notes</a>
+        <a href="#">Zoom Plugin Admin Tool for HCL Notes</a>
+        <a href="#">Zoom Virtual Backgrounds</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sales</h4>
+        <a href="#">1.888.799.9666</a>
+        <a href="#">Contact Sales</a>
+        <a href="#">Plans &amp; Pricing</a>
+        <a href="#">Zoom Experience Center</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Test Zoom</a>
+        <a href="#">Support Center</a>
+        <a href="#">Learning Center</a>
+        <a href="#">Zoom Community</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Zoom Community</a>
+      </div>
+      <div class="footer-col narrow">
+        <h4>Language</h4>
+        <select class="footer-select"><option>English</option></select>
+        <h4 class="currency-label">Currency</h4>
+        <select class="footer-select"><option>US Dollars $</option></select>
+        <div class="social-icons">
+          <span>in</span><span>x</span><span>▶</span><span>f</span><span>◎</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright ©2026 Zoom Communications, Inc. All rights reserved. | Terms | Privacy | Acceptable Use Guidelines | Legal | Do Not Sell My Personal Information | Cookie Preferences</p>
+    </div>
+  </footer>
+
+</body>
+</html>
